@@ -1,5 +1,6 @@
+import json
 from django.http import JsonResponse
-
+from django.views.decorators.csrf import csrf_exempt
 def book_list(request):
 
     books = [
@@ -19,3 +20,19 @@ def book_list(request):
         "message": "Books fetched successfully",
         "books": books
     })
+
+@csrf_exempt
+def add_book(request):
+    if request.method == "POST":
+        data = json.loads(request.body)
+
+        title = data.get("title")
+        author = data.get("author")
+
+        return JsonResponse({
+            "message": "Book received successfully",
+            "title": title,
+            "author": author
+        })
+
+    return JsonResponse({"error": "POST method required"}, status=405)
