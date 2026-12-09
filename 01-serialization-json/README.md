@@ -1,7 +1,26 @@
 # Book Management API
 
 A beginner-friendly Django project demonstrating JSON serialization, deserialization, HTTP methods, and database operations through a simple Book Management API.
+## Central Prob:
+A client and a server need a common format to exchange data, even if they use different programming languages.
 
+For example, imagine a frontend built with JavaScript communicating with your Django backend built with Python.
+- JavaScript has its own objects.
+- Python has its own dictionaries.
+- They need a common format to exchange information.
+- JSON acts as that common format.
+
+The two concepts:
+Serialization
+Python → JSON
+(Converts Python data into JSON so it can be transmitted.)
+json.dumps(data)
+
+
+Deserialization
+JSON → Python
+(Converts incoming JSON into Python data.)
+json.loads(data)
 ## Tech Stack
 
 - **Language:** Python
@@ -10,6 +29,42 @@ A beginner-friendly Django project demonstrating JSON serialization, deserializa
 - **API Testing:** Thunder Client
 - **Data Format:** JSON
 
+## Architecture
+
+The following diagram illustrates how the client communicates with the Django backend, how JSON data is serialized and deserialized, and how the backend interacts with the SQLite database
+
+flowchart TD
+    A["Client<br/>(Thunder Client)"] -->|"HTTP Request + JSON"| B["Django URL Routing"]
+    B --> C["Django Views"]
+    C --> D{"HTTP Method"}
+
+    D -->|"POST / PUT"| E["JSON Deserialization<br/>json.loads()"]
+    D -->|"GET"| F["Fetch Book Records"]
+    D -->|"DELETE"| G["Find Book by ID"]
+
+    E --> H["Django ORM"]
+    F --> H
+    G --> H
+
+    H <-->|"CRUD Operations"| I[("SQLite Database")]
+
+    H --> J["Python Data"]
+    J --> K["JSON Serialization<br/>JsonResponse()"]
+    K -->|"HTTP Response + JSON"| A
+
+## Data Flow
+
+The client sends an HTTP request to the Django backend.
+
+Django URL routing directs the request to the appropriate view.
+
+The view processes the request based on its HTTP method.
+
+Incoming JSON is deserialized into Python data where required.
+
+Django ORM performs database operations using SQLite.
+
+The backend returns the result as a JSON response. 
 ## Features
 
 - Create a book using POST.
