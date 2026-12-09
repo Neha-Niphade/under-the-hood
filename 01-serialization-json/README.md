@@ -149,3 +149,44 @@ The backend returns the result as a JSON response.
 ## Learning Objective
 
 Understand how a backend API receives JSON data, processes requests, interacts with a database, and returns JSON responses.
+
+I built a Book Management API using Django to understand the fundamentals of serialization and deserialization.
+
+The API allows clients to perform CRUD operations on book records using HTTP methods like GET, POST, PUT and DELETE.
+
+When a client sends JSON data through a POST or PUT request, I use Python's `json.loads()` to deserialize the incoming request body into a Python dictionary.
+
+I then use Django ORM to perform database operations with SQLite.
+
+For responses, I use Django's `JsonResponse()` to serialize Python data into JSON and send it back to the client.
+
+Through this project, I understood how data flows between a client, backend, and database, along with how JSON enables communication between different systems.
+
+---
+Q1. What is serialization?
+
+Serialization is the process of converting a data structure or object into a format such as JSON so that it can be transmitted or stored.
+
+Q2. What is deserialization?
+
+Deserialization is the reverse process of converting serialized data, such as JSON, back into a usable data structure or object.
+
+Q3. Why do we need serialization?
+
+Because different systems may use different programming languages and data structures. Serialization provides a common format for exchanging data.
+
+Q4. What is the difference between json.dumps() and json.loads()?
+Function	Operation
+json.dumps()	Python → JSON string
+json.loads()	JSON string → Python object
+
+Also remember:
+- dump() writes JSON to a file.
+- load() reads JSON from a file.
+Q5. Is JSON the same as a Python dictionary?
+
+No. JSON is a data-interchange format, whereas a Python dictionary is a Python data structure. They may look similar, but they are not the same thing.
+
+Q6. Does Django's JsonResponse() perform serialization?
+
+Yes. It takes Python data (typically a dictionary) and serializes it into a JSON HTTP response.
