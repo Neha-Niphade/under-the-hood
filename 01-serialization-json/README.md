@@ -15,12 +15,14 @@ Serialization
 Python → JSON
 (Converts Python data into JSON so it can be transmitted.)
 json.dumps(data)
+- Serialization: JsonResponse() converts Python data into a JSON response.
 
 
 Deserialization
 JSON → Python
 (Converts incoming JSON into Python data.)
 json.loads(data)
+Deserialization: json.loads(request.body) converts incoming JSON into Python data.
 ## Tech Stack
 
 - **Language:** Python
@@ -33,6 +35,7 @@ json.loads(data)
 
 The following diagram illustrates how the client communicates with the Django backend, how JSON data is serialized and deserialized, and how the backend interacts with the SQLite database
 
+```mermaid
 flowchart TD
     A["Client<br/>(Thunder Client)"] -->|"HTTP Request + JSON"| B["Django URL Routing"]
     B --> C["Django Views"]
@@ -51,6 +54,7 @@ flowchart TD
     H --> J["Python Data"]
     J --> K["JSON Serialization<br/>JsonResponse()"]
     K -->|"HTTP Response + JSON"| A
+```
 
 ## Data Flow
 
@@ -65,6 +69,9 @@ Incoming JSON is deserialized into Python data where required.
 Django ORM performs database operations using SQLite.
 
 The backend returns the result as a JSON response. 
+## Note
+
+`@csrf_exempt` is used on write operations for local API testing with Thunder Client. This is a learning project; production applications should implement appropriate CSRF protection and request validation.
 ## Features
 
 - Create a book using POST.
@@ -112,7 +119,7 @@ The backend returns the result as a JSON response.
 4. Install Django:
 
    ```bash
-   python -m pip install django
+   python -m pip install -r requirements.txt
    ```
 
 5. Apply database migrations:
