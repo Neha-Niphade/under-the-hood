@@ -22,4 +22,7 @@ class RegisterSerializer(serializers.ModelSerializer):
         
 
         return value
+class LoginSerializer(serializers.Serializer):
+    username = serializers.CharField()
+    password = serializers.CharField(write_only=True)
     
