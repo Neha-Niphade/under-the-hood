@@ -445,3 +445,18 @@ By completing this chapter, I learned how to:
 - Normalize incoming data.
 - Handle invalid input using appropriate HTTP status codes.
 - Test API validation scenarios using Thunder Client.
+
+## Important Concepts to Remember
+
+| Concept |Meaning|
+|---|---|
+| **Validation** | Checking whether incoming data follows defined rules. |
+| **Transformation** | Converting valid input into a consistent, usable format. |
+| **Input Boundary** | Validate data before passing it to business logic. |
+| **Syntactic Validation** | Checks format. Example: valid email format. |
+| **Semantic Validation** | Checks logical correctness. Example: age must be 18 or above. |
+| **Type Validation** | Checks data types. Example: age must be an integer. |
+| **Field-Level Validation** | Validates one field using `validate_fieldname()`. |
+| **Object-Level Validation** | Validates relationships between fields using `validate()`. |
+| **Data Integrity** | Ensures stored and processed data remains correct and consistent. |
+| **Backend Validation** | Mandatory because frontend validation can be bypassed. |
